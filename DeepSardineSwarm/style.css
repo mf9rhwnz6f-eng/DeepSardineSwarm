@@ -1,0 +1,247 @@
+﻿:root {
+  color-scheme: dark;
+  --ink: #d9f8ff;
+  --muted: rgba(183, 226, 239, 0.66);
+  --panel: rgba(3, 14, 27, 0.46);
+  --line: rgba(153, 226, 255, 0.22);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 52% 45%, rgba(41, 128, 166, 0.24), transparent 24rem),
+    radial-gradient(circle at 72% 24%, rgba(73, 180, 220, 0.14), transparent 28rem),
+    linear-gradient(145deg, #020813 0%, #041629 42%, #01040b 100%);
+  color: var(--ink);
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+#app,
+#scene-root {
+  position: fixed;
+  inset: 0;
+}
+
+#app {
+  user-select: none;
+}
+
+#scene-root canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+}
+
+.water-glow,
+.light-beams {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+}
+
+.water-glow {
+  z-index: 1;
+  background:
+    radial-gradient(circle at 50% 50%, rgba(95, 213, 255, 0.17), transparent 23rem),
+    radial-gradient(circle at 47% 58%, rgba(9, 54, 87, 0.2), transparent 30rem),
+    linear-gradient(to bottom, rgba(18, 76, 115, 0.18), rgba(0, 0, 0, 0.24));
+  mix-blend-mode: screen;
+  transition: opacity 300ms ease, filter 300ms ease;
+}
+
+#app[data-mode="open-palm"] .water-glow {
+  opacity: 1;
+  filter: saturate(1.22) brightness(1.1);
+}
+
+#app[data-mode="fist"] .water-glow {
+  opacity: 0.82;
+  filter: saturate(0.86) brightness(0.9);
+}
+
+.light-beams {
+  z-index: 2;
+  opacity: 0.6;
+  background:
+    linear-gradient(102deg, transparent 0 13%, rgba(117, 219, 255, 0.055) 17%, transparent 28%),
+    linear-gradient(76deg, transparent 0 34%, rgba(100, 203, 255, 0.045) 42%, transparent 54%),
+    linear-gradient(94deg, transparent 0 58%, rgba(157, 236, 255, 0.04) 64%, transparent 74%);
+  filter: blur(0.4px);
+}
+
+.hud {
+  position: fixed;
+  top: 20px;
+  left: 20px;
+  z-index: 4;
+  width: min(270px, calc(100vw - 40px));
+  padding: 16px 17px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel);
+  box-shadow: 0 18px 60px rgba(0, 0, 0, 0.32);
+  backdrop-filter: blur(16px);
+}
+
+.hud__title {
+  margin-bottom: 13px;
+  color: rgba(220, 250, 255, 0.86);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+.hud__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 28px;
+  border-top: 1px solid rgba(154, 224, 255, 0.13);
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.hud__row strong {
+  color: #ecfbff;
+  font-size: 12px;
+  font-weight: 700;
+  text-align: right;
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+}
+
+.gesture-dock {
+  position: fixed;
+  left: 50%;
+  bottom: 18px;
+  z-index: 4;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(64px, 1fr));
+  gap: 5px;
+  width: min(328px, calc(100vw - 292px));
+  min-width: 248px;
+  padding: 5px;
+  border: 1px solid rgba(141, 221, 255, 0.18);
+  border-radius: 8px;
+  background: rgba(0, 9, 17, 0.46);
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.3);
+  transform: translateX(-50%);
+  backdrop-filter: blur(12px);
+}
+
+.gesture-button {
+  min-height: 34px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: rgba(170, 230, 255, 0.06);
+  color: rgba(222, 249, 255, 0.78);
+  font: inherit;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.gesture-button:hover,
+.gesture-button:focus-visible {
+  border-color: rgba(172, 237, 255, 0.34);
+  color: #f2fcff;
+  outline: none;
+}
+
+.gesture-button.is-active {
+  border-color: rgba(174, 240, 255, 0.42);
+  background: rgba(127, 220, 255, 0.18);
+  color: #f6fdff;
+  box-shadow: inset 0 0 18px rgba(108, 211, 255, 0.13);
+}
+
+.webcam-panel {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  z-index: 4;
+  width: clamp(132px, 18vw, 208px);
+  overflow: hidden;
+  border: 1px solid rgba(141, 221, 255, 0.2);
+  border-radius: 8px;
+  background: rgba(0, 9, 17, 0.48);
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.34);
+  backdrop-filter: blur(12px);
+}
+
+#webcam {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  transform: scaleX(-1);
+  opacity: 0.8;
+}
+
+#camera-message {
+  display: none;
+  margin: 0;
+  padding: 9px 10px 10px;
+  color: rgba(218, 246, 255, 0.82);
+  font-size: 11px;
+  line-height: 1.35;
+}
+
+.webcam-panel.is-waiting #camera-message,
+.webcam-panel.is-error #camera-message {
+  display: block;
+}
+
+.webcam-panel.is-error #webcam {
+  display: none;
+}
+
+@media (max-width: 680px) {
+  .hud {
+    top: 12px;
+    left: 12px;
+    width: min(248px, calc(100vw - 24px));
+    padding: 13px 14px;
+  }
+
+  .gesture-dock {
+    left: 12px;
+    bottom: 12px;
+    grid-template-columns: repeat(3, minmax(44px, 1fr));
+    width: min(192px, calc(100vw - 154px));
+    min-width: 148px;
+    transform: none;
+  }
+
+  .gesture-button {
+    min-height: 32px;
+    padding: 0 5px;
+    font-size: 9px;
+    letter-spacing: 0.04em;
+  }
+
+  .webcam-panel {
+    right: 12px;
+    bottom: 12px;
+    width: 114px;
+  }
+}
+
+@media (max-width: 380px) {
+  .gesture-dock {
+    bottom: 132px;
+    width: 180px;
+  }
+}

@@ -1,0 +1,41 @@
+﻿<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Deep Sardine Swarm</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <main id="app" aria-label="Deep sea sardine swarm gesture installation">
+      <div id="scene-root"></div>
+      <div class="water-glow" aria-hidden="true"></div>
+      <div class="light-beams" aria-hidden="true"></div>
+      <section class="hud" aria-label="Interaction status">
+        <div class="hud__title">SARDINE FIELD</div>
+        <div class="hud__row"><span>Input</span><strong id="hud-input">IDLE</strong></div>
+        <div class="hud__row"><span>Gesture</span><strong id="hud-gesture">NO HAND</strong></div>
+        <div class="hud__row"><span>School</span><strong id="hud-school">CALM</strong></div>
+        <div class="hud__row"><span>Camera</span><strong id="hud-camera">10.0</strong></div>
+        <div class="hud__row"><span>Hand</span><strong id="hud-hand">SEARCHING</strong></div>
+      </section>
+      <nav class="gesture-dock" aria-label="Manual gesture controls">
+        <button class="gesture-button is-active" type="button" data-gesture="NO HAND" aria-pressed="true">Calm</button>
+        <button class="gesture-button" type="button" data-gesture="OPEN PALM" aria-pressed="false">Scatter</button>
+        <button class="gesture-button" type="button" data-gesture="FIST" aria-pressed="false">Gather</button>
+      </nav>
+      <aside class="webcam-panel" aria-label="Webcam preview">
+        <video id="webcam" autoplay muted playsinline></video>
+        <p id="camera-message">Camera permission needed. Pointer controls are active.</p>
+      </aside>
+    </main>
+    <script type="importmap">
+      { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.165.0/build/three.module.js" } }
+    </script>
+    <!-- MediaPipe stays on ordinary global script tags. main.js reads window.Hands and window.Camera. -->
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js"></script>
+    <script type="module" src="./main.js?v=20260608-4"></script>
+    <script src="./fallback.js?v=20260608-3"></script>
+  </body>
+</html>
